@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - Waubus</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style/bus.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="admin-dashboard">
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="assets/images/waubuslogo1.png" alt="Waubus Logo" class="logo-img">
+    </a>
+    <nav class="navbar">
+      <a href="admin.html" class="active">Dashboard</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- ADMIN DASHBOARD -->
+  <section class="profile admin-dashboard">
+    <h2 class="heading">Admin Dashboard</h2>
+
+    <!-- Create New Bus Schedule -->
+    <div class="admin-card create-schedule-card">
+      <h3> Create New Bus Schedule</h3>
+      <form id="schedule-form">
+        <div class="input-group-admin">
+          <label for="route">Route (Departure - Arrival)</label>
+          <input type="text" id="route" placeholder="e.g., Kuala Lumpur - Penang" required>
+        </div>
+        <div class="input-group-admin">
+          <label for="date">Departure Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="input-group-admin">
+          <label for="time">Departure Time</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="input-group-admin">
+          <label for="seats">Max Seats</label>
+          <input type="number" id="seats" placeholder="Max Seats" min="10" required>
+        </div>
+        <button type="submit" class="btn">Create Schedule</button>
+      </form>
+    </div>
+
+
+    <!-- Booking Statistics -->
+    <div class="admin-card booking-stats-card">
+      <h3>Booking <br>Statistics</h3>
+      <div>
+        <h4>Tickets Booked per Route</h4>
+        <canvas id="routeChart" width="400" height="200"></canvas>
+      </div>
+      <div>
+        <h4>Most Preferred Departure Times</h4>
+        <canvas id="timeChart" width="400" height="200"></canvas>
+      </div>
+    </div>
+
+
+    <!-- View All User Bookings -->
+    <div class="admin-card history-view-card">
+      <h3> All User Bookings by Route</h3>
+      <div id="admin-bookings-by-route">
+        <!-- JS dynamically populates booking history grouped by route -->
+      </div>
+    </div>
+
+    <!-- Display Available Bus Schedules -->
+    <div class="admin-card available-schedules-card">
+      <h3>Current Bus Schedules</h3>
+      <div id="routes-container">
+        <!-- JS dynamically populates all created schedules here -->
+      </div>
+    </div>
+  </section>
+
+
+  <script src="assets/js/bus.js"></script>
+</body>
+</html>

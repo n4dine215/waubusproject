@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logging Out...</title>
+  <link rel="stylesheet" href="assets/style/bus.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(120deg, #007BFF, #00BFFF);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+    h1 { font-size: 2rem; margin-bottom: 1rem; }
+    p { font-size: 1.1rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h1>Logging Out...</h1>
+  <p>See you soon! Redirecting to homepage...</p>
+
+<script>
+  // Clear user session and passenger info
+  localStorage.removeItem("role");
+  localStorage.removeItem("email");
+  localStorage.removeItem("passengerName");
+
+
+  // Redirect after 2 seconds
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 2000);
+</script>
+
+</body>
+</html>
